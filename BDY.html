@@ -1,0 +1,199 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Safa ❤️</title>  <!-- GOOGLE FONTS -->  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">  <style>
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      font-family:'Poppins',sans-serif;
+      background: url('safa1.jpeg') center/cover no-repeat;
+      height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+    }
+
+    body::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:rgba(0,0,0,0.5);
+      backdrop-filter: blur(5px);
+    }
+
+    .card{
+      position:relative;
+      z-index:2;
+      width:min(92vw,720px);
+      padding:36px;
+      border-radius:30px;
+
+      background: linear-gradient(135deg, rgba(255,192,203,0.25), rgba(255,255,255,0.1));
+      backdrop-filter: blur(25px);
+      border:1px solid rgba(255,255,255,0.2);
+      box-shadow: 0 25px 70px rgba(0,0,0,0.7);
+
+      color:#fff;
+    }
+
+    .title{
+      font-family:'Great Vibes', cursive;
+      font-size:3rem;
+      color:#ff2e63;
+      text-shadow:0 0 15px rgba(255,46,99,0.6);
+
+    }
+
+    @keyframes glow{
+      from{ text-shadow:0 0 10px rgba(255,105,180,0.5); }
+      to{ text-shadow:0 0 25px rgba(255,182,193,1); }
+    }
+
+    .days{
+      font-family:'Playfair Display', serif;
+      margin-top:10px;
+      opacity:0.9;
+      color:#fff;
+    }
+
+    .typewriter{
+      margin-top:20px;
+      font-family:'Playfair Display', serif;
+      font-size:1.1rem;
+      border-right:2px solid #fff;
+      white-space:pre-wrap;
+      display:inline-block;
+      color:#fff;
+    }
+
+    .btns{display:flex; gap:16px; justify-content:center; margin-top:20px}
+
+    button{
+      border:none; cursor:pointer; font-size:1.1rem;
+      padding:12px 24px; border-radius:999px;
+      transition:.25s ease;
+    }
+
+    .yes{ background:#fff; color:#ff3b7a }
+    .yes:hover{ transform:scale(1.1) }
+
+    .no{ background:#ff3b7a; color:#fff }
+
+    .overlay{
+      position:fixed; inset:0;
+      display:none; align-items:center; justify-content:center;
+      background:rgba(0,0,0,.7);
+      z-index:5;
+    }
+
+    .modal{
+      width:min(90vw,650px);
+      padding:30px;
+      border-radius:30px;
+
+      /* UNIQUE BUBBLE DESIGN */
+      background: linear-gradient(135deg,#ff758c,#ff7eb3,#ff4d6d);
+      color:#fff;
+      text-align:center;
+
+      box-shadow:0 20px 60px rgba(0,0,0,.6);
+      border:2px solid rgba(255,255,255,0.3);
+    }
+
+    .heart{
+      position:fixed;
+      bottom:-10px;
+      font-size:20px;
+      animation: rise 6s linear infinite;
+    }
+
+    @keyframes rise{
+      to{ transform: translateY(-110vh); opacity:0 }
+    }
+
+  </style></head>
+<body>  <div class="card">
+    <h1 class="title">Oye Bujji ❤️</h1>
+    <p>Do you love me? 😌</p><div class="btns">
+  <button class="yes" onclick="acceptLove()">Yes 💖</button>
+  <button class="no" onclick="rejectLove()" id="noBtn">No 🙈</button>
+</div>
+
+  </div>  <div class="overlay" id="overlay">
+    <div class="modal">
+      <h2 class="title">Happy Birthday, My Lovely Bujji 🎂❤️</h2><p id="daysText" class="days"></p>
+
+  <p class="typewriter" id="typeText"></p>
+
+  <p style="margin-top:20px">Forever yours,<br><b>RC(SUNSHINE) ❤️</b></p>
+</div>
+
+  </div>  <script>
+    const noBtn = document.getElementById('noBtn');
+
+    function rejectLove(){
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+      noBtn.style.position = 'fixed';
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+
+      const messages = [
+        "EYY kodthaaa ",
+        "CHUPPP,Yes me click karoo Pichi",
+        "Atthayya ki chepthaa,Noodles cutt",
+        "POTTI BUDANKAYYYY",
+        "Yes midha click cheyaloi mental"
+      ];
+
+      alert(messages[Math.floor(Math.random()*messages.length)]);
+    }
+
+    function acceptLove(){
+      document.getElementById('overlay').style.display = 'flex';
+      showDays();
+      startTyping();
+      createHearts();
+    }
+
+    function showDays(){
+      const startDate = new Date('2023-04-03');
+      const today = new Date();
+      const diffTime = today - startDate;
+      const days = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+
+      document.getElementById('daysText').innerHTML =
+        `Ippatiki <b>${days} rojulu</b> ayindhi telsa manam kalisi❤️`;
+    }
+
+    function startTyping(){
+      const text = `Ni bday ki gift em ivvaali ani alochincha\n\nAnduke ee website create chesa bujji\n\nYou are my forever favourite bangaram\n\nI LOVE YOU SOO MUCH BUJJI KONDAA❤️`;
+      let i = 0;
+      const speed = 50;
+
+      function type(){
+        if(i < text.length){
+          document.getElementById('typeText').innerHTML += text.charAt(i);
+          i++;
+          setTimeout(type, speed);
+        }
+      }
+
+      type();
+    }
+
+    function createHearts(){
+      setInterval(()=>{
+        const h=document.createElement('div');
+        h.className='heart';
+        h.innerHTML='❤️';
+        h.style.left=Math.random()*100+'vw';
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),6000);
+      },250);
+    }
+  </script></body>
+</html>
